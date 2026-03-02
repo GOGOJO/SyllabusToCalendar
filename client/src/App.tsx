@@ -134,7 +134,7 @@ export default function App() {
     <div style={styles.container}>
       <header style={styles.header}>
         <h1 style={styles.title}>Syllabus → Calendar</h1>
-        <p style={styles.subtitle}>Upload a syllabus (PDF or image), extract dates, then sync to Google Calendar.</p>
+        <p style={styles.subtitle}>Sign in with Google, upload a syllabus (PDF or image), extract dates, then sync to your calendar.</p>
       </header>
 
       {authError && (
@@ -142,38 +142,59 @@ export default function App() {
       )}
 
       <section style={styles.section}>
-        <h2 style={styles.sectionTitle}>1. Upload syllabus</h2>
-        <div style={styles.uploadRow}>
-          <input
-            id="file-input"
-            type="file"
-            accept=".pdf,image/jpeg,image/png,image/webp,image/gif"
-            onChange={handleFileChange}
-            style={styles.fileInput}
-          />
-          <input
-            type="text"
-            placeholder="Course name (optional)"
-            value={courseName}
-            onChange={(e) => setCourseName(e.target.value)}
-            style={styles.courseInput}
-          />
-          <button
-            type="button"
-            onClick={handleUpload}
-            disabled={!file || loading}
-            style={{ ...styles.btn, ...styles.btnPrimary }}
-          >
-            {loading ? 'Extracting…' : 'Extract dates'}
-          </button>
-        </div>
-        {error && <p style={styles.error}>{error}</p>}
+        <h2 style={styles.sectionTitle}>1. Sign in with Google</h2>
+        {!accessToken ? (
+          <>
+            <p style={styles.muted}>Sign in first to add events to your Google Calendar.</p>
+            <button
+              type="button"
+              onClick={openGoogleAuth}
+              disabled={authChecking}
+              style={{ ...styles.btn, ...styles.btnPrimary }}
+            >
+              {authChecking ? 'Checking…' : 'Sign in with Google'}
+            </button>
+          </>
+        ) : (
+          <p style={styles.muted}>Signed in. You can now upload syllabi and sync events to your calendar.</p>
+        )}
       </section>
+
+      {accessToken && (
+        <section style={styles.section}>
+          <h2 style={styles.sectionTitle}>2. Upload syllabus</h2>
+          <div style={styles.uploadRow}>
+            <input
+              id="file-input"
+              type="file"
+              accept=".pdf,image/jpeg,image/png,image/webp,image/gif"
+              onChange={handleFileChange}
+              style={styles.fileInput}
+            />
+            <input
+              type="text"
+              placeholder="Course name (optional)"
+              value={courseName}
+              onChange={(e) => setCourseName(e.target.value)}
+              style={styles.courseInput}
+            />
+            <button
+              type="button"
+              onClick={handleUpload}
+              disabled={!file || loading}
+              style={{ ...styles.btn, ...styles.btnPrimary }}
+            >
+              {loading ? 'Extracting…' : 'Extract dates'}
+            </button>
+          </div>
+          {error && <p style={styles.error}>{error}</p>}
+        </section>
+      )}
 
       {allEvents.length > 0 && (
         <>
           <section style={styles.section}>
-            <h2 style={styles.sectionTitle}>2. Review & edit events</h2>
+            <h2 style={styles.sectionTitle}>3. Review & edit events</h2>
             <p style={styles.muted}>Edit or remove events before syncing.</p>
             {courses.map((course) => (
               <div key={course.courseName} style={styles.courseBlock}>
@@ -224,17 +245,8 @@ export default function App() {
           </section>
 
           <section style={styles.section}>
-            <h2 style={styles.sectionTitle}>3. Sync to Google Calendar</h2>
-            {!accessToken ? (
-              <button
-                type="button"
-                onClick={openGoogleAuth}
-                disabled={authChecking}
-                style={{ ...styles.btn, ...styles.btnPrimary }}
-              >
-                {authChecking ? 'Checking…' : 'Sign in with Google'}
-              </button>
-            ) : (
+            <h2 style={styles.sectionTitle}>4. Sync to Google Calendar</h2>
+            {accessToken && (
               <>
                 <p style={styles.muted}>Signed in. Click to add {allEvents.length} event(s) to your calendar.</p>
                 <div style={styles.timezoneRow}>
@@ -271,7 +283,7 @@ export default function App() {
                 </button>
               </>
             )}
-            {syncResult && (
+            {syncResult && accessToken && (
               <div style={styles.syncResult}>
                 <p style={styles.success}>Created {syncResult.created} event(s).</p>
                 {syncResult.errors.length > 0 && (

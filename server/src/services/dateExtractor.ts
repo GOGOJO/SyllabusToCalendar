@@ -120,8 +120,8 @@ export function extractEventsFromText(
     if (!parsed) continue;
     if (!isEventLike(segment)) continue;
 
-    // Derive title: remove the date part for display, or use segment
-    const title = deriveTitle(segment, parsed);
+    // Derive title: use "course midterm"/"course final" for exams, else clean up segment
+    const title = deriveTitle(segment, parsed, courseName);
     const key = `${title}|${parsed.date}|${parsed.time ?? ''}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -150,8 +150,34 @@ export function extractEventsFromText(
   return sorted;
 }
 
-function deriveTitle(segment: string, parsed: { date: string; time?: string }): string {
-  // Try to remove obvious date parts so title is cleaner
+type EventType = 'midterm' | 'final' | null;
+
+function detectEventType(segment: string): EventType {
+  const lower = segment.toLowerCase();
+  // Check "final" first (handles "final exam", "cumulative final", OCR without spaces like "finalexam")
+  if (/\bfinal\b/.test(lower) || lower.includes('finalexam')) {
+    return 'final';
+  }
+  if (/\bmidterm\b/.test(lower) || lower.includes('midtermexam')) {
+    return 'midterm';
+  }
+  return null;
+}
+
+function deriveTitle(
+  segment: string,
+  parsed: { date: string; time?: string },
+  courseName: string
+): string {
+  const eventType = detectEventType(segment);
+  if (eventType === 'midterm') {
+    return `${courseName} midterm`;
+  }
+  if (eventType === 'final') {
+    return `${courseName} final`;
+  }
+
+  // For other event types, try to remove date parts for a cleaner title
   let t = segment;
   const datePatterns = [
     /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},?\s*\d{4}\b/gi,
