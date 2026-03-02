@@ -96,3 +96,30 @@ Google shows this when the **Client ID** (or setup) is wrong. Check the followin
    - Credentials → your OAuth 2.0 Client ID → **Authorized redirect URIs** must include exactly:
      `http://localhost:4000/api/auth/google/callback`
    - If you use a different port for the server, use that port in the URI and in `PORT` in `.env`.
+
+---
+
+## Error 403: access_denied — "The app is currently being tested"
+
+When your app is deployed (e.g. on Render at `syllabustocalendar.onrender.com`), Google shows this error because the OAuth consent screen is in **Testing** mode. In Testing mode, only users you explicitly add as testers can sign in.
+
+### Quick fix: Add test users
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/) → your project.
+2. **APIs & Services** → **OAuth consent screen**.
+3. Scroll to **Test users**.
+4. Click **+ ADD USERS**.
+5. Add the Google email addresses of people who should be able to sign in (including your own).
+6. Save. Changes apply immediately.
+
+Anyone whose email is in the Test users list can now sign in. Others will still see the 403 error.
+
+### Full fix: Publish the app (for public access)
+
+To allow anyone to sign in without adding them as testers:
+
+1. **APIs & Services** → **OAuth consent screen**.
+2. Click **PUBLISH APP**.
+3. Confirm. The app moves from "Testing" to "In production".
+
+**Note:** For apps that only request limited scopes (e.g. Google Calendar), publishing may not require full verification. If Google prompts for verification (privacy policy, terms of service, etc.), follow their process. Verification can take several days.
