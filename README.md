@@ -113,9 +113,23 @@ cd server && npm test
 - **Dates**: chrono-node  
 - **Calendar**: Google Calendar API (googleapis), OAuth2  
 
+## Deploy to Render
+
+1. Push this repo to GitHub and connect it to [Render](https://render.com).
+2. Create a new **Web Service** and choose the repo.
+3. Render will auto-detect `render.yaml`. If not, set:
+   - **Build command:** `npm run install:all && npm run build`
+   - **Start command:** `cd server && npm start`
+4. Add environment variables in the Render dashboard:
+   - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (from Google Cloud Console)
+   - `OPENAI_API_KEY` (optional, for improved extraction)
+5. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → your OAuth client:
+   - Add **Authorized redirect URI:** `https://YOUR-APP.onrender.com/api/auth/google/callback`
+   - Replace `YOUR-APP` with your Render service name (e.g. `sillycalendar`).
+6. Deploy. Render sets `RENDER_EXTERNAL_URL` automatically; the app uses it for OAuth and CORS.
+
 ## Deployment notes
 
-- Set `CLIENT_URL` and `SERVER_URL` to your production frontend and backend URLs.
+- Set `CLIENT_URL` and `SERVER_URL` to your production URLs if not using Render (which uses `RENDER_EXTERNAL_URL`).
 - Add your production origins and redirect URIs in the Google OAuth client.
 - Keep `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in environment variables only; do not commit them.
-# SyllabusToCalendar

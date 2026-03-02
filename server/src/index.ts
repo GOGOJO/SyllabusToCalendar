@@ -13,7 +13,8 @@ import calendarRouter from './routes/calendar.js';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+// Render sets RENDER_EXTERNAL_URL; use it for CORS when CLIENT_URL not set
+const CLIENT_URL = process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
 
 app.use(cors({ origin: CLIENT_URL, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
@@ -24,6 +25,15 @@ app.use('/api/auth', authRouter);
 app.use('/api/calendar', calendarRouter);
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
+
+// Serve React build in production (e.g. Render)
+if (process.env.NODE_ENV === 'production') {
+  const clientDist = path.join(__dirname, '../../client/dist');
+  app.use(express.static(clientDist));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);

@@ -9,10 +9,14 @@ const router = Router();
 
 const PLACEHOLDER = 'your_google_client_id';
 
+function getBaseUrl(): string {
+  return process.env.SERVER_URL || process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${process.env.PORT || 4000}`;
+}
+
 router.get('/google', (req, res) => {
   const clientId = process.env.GOOGLE_CLIENT_ID?.trim() ?? '';
-  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
-  const redirectUri = `${process.env.SERVER_URL || `http://localhost:${process.env.PORT || 4000}`}/api/auth/google/callback`;
+  const clientUrl = process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
+  const redirectUri = `${getBaseUrl()}/api/auth/google/callback`;
 
   if (!clientId || clientId === PLACEHOLDER) {
     res.redirect(`${clientUrl}?auth_error=server_config`);
@@ -31,9 +35,8 @@ router.get('/google/callback', async (req, res) => {
   const code = req.query.code as string;
   const clientId = process.env.GOOGLE_CLIENT_ID?.trim() ?? '';
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() ?? '';
-  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
-  const serverUrl = process.env.SERVER_URL || `http://localhost:${process.env.PORT || 4000}`;
-  const redirectUri = `${serverUrl}/api/auth/google/callback`;
+  const clientUrl = process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
+  const redirectUri = `${getBaseUrl()}/api/auth/google/callback`;
 
   if (!code) {
     res.redirect(`${clientUrl}?auth_error=no_code`);

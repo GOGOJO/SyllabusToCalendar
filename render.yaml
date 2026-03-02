@@ -1,0 +1,15 @@
+services:
+  - type: web
+    runtime: node
+    name: sillycalendar
+    buildCommand: npm run install:all && npm run build
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
