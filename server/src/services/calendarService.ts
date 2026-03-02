@@ -41,7 +41,7 @@ export async function getTokensFromCode(
   const { tokens } = await oauth2Client.getToken(code);
   return {
     access_token: tokens.access_token!,
-    refresh_token: tokens.refresh_token,
+    refresh_token: tokens.refresh_token ?? undefined,
   };
 }
 
