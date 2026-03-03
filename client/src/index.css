@@ -1,15 +1,20 @@
+/* Google / Material Design style */
 :root {
-  --bg: #0f0f12;
-  --surface: #1a1a20;
-  --border: #2a2a32;
-  --text: #e8e8ed;
-  --muted: #8888a0;
-  --accent: #6c5ce7;
-  --accent-hover: #7d6ef7;
-  --success: #00c853;
-  --error: #ff5252;
-  --radius: 12px;
-  --font: 'DM Sans', system-ui, sans-serif;
+  --g-bg: #f8f9fa;
+  --g-surface: #ffffff;
+  --g-border: #dadce0;
+  --g-text: #202124;
+  --g-text-secondary: #5f6368;
+  --g-primary: #1a73e8;
+  --g-primary-hover: #1765cc;
+  --g-primary-pressed: #1557b0;
+  --g-success: #1e8e3e;
+  --g-error: #d93025;
+  --g-error-bg: #fce8e6;
+  --g-radius: 8px;
+  --g-font: 'Roboto', 'Google Sans', system-ui, sans-serif;
+  --g-shadow-1: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --g-shadow-2: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
 }
 
 * {
@@ -18,18 +23,22 @@
 
 body {
   margin: 0;
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
+  font-family: var(--g-font);
+  background: var(--g-bg);
+  color: var(--g-text);
   min-height: 100vh;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
   min-height: 100vh;
 }
 
-input, button, select, textarea {
+input,
+button,
+select,
+textarea {
   font-family: inherit;
 }
 
@@ -38,5 +47,13 @@ button {
 }
 
 a {
-  color: var(--accent);
+  color: var(--g-primary);
+}
+
+/* Google-style primary button hover */
+.btn-primary:hover:not(:disabled) {
+  background: var(--g-primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  background: var(--g-primary-pressed);
 }

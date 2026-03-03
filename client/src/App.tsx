@@ -148,6 +148,7 @@ export default function App() {
             <p style={styles.muted}>Sign in first to add events to your Google Calendar.</p>
             <button
               type="button"
+              className="btn-primary"
               onClick={openGoogleAuth}
               disabled={authChecking}
               style={{ ...styles.btn, ...styles.btnPrimary }}
@@ -180,6 +181,7 @@ export default function App() {
             />
             <button
               type="button"
+              className="btn-primary"
               onClick={handleUpload}
               disabled={!file || loading}
               style={{ ...styles.btn, ...styles.btnPrimary }}
@@ -275,6 +277,7 @@ export default function App() {
                 </div>
                 <button
                   type="button"
+                  className="btn-primary"
                   onClick={handleSync}
                   disabled={syncing}
                   style={{ ...styles.btn, ...styles.btnPrimary }}
@@ -317,33 +320,38 @@ const styles: Record<string, React.CSSProperties> = {
   },
   title: {
     fontSize: '1.75rem',
-    fontWeight: 700,
+    fontWeight: 500,
     margin: 0,
-    letterSpacing: '-0.02em',
+    color: 'var(--g-text)',
+    letterSpacing: '-0.01em',
   },
   subtitle: {
-    color: 'var(--muted)',
+    color: 'var(--g-text-secondary)',
     margin: '0.5rem 0 0',
-    fontSize: '0.95rem',
+    fontSize: '0.875rem',
+    fontWeight: 400,
   },
   bannerError: {
-    background: 'rgba(255,82,82,0.15)',
-    color: 'var(--error)',
+    background: 'var(--g-error-bg)',
+    color: 'var(--g-error)',
     padding: '0.75rem 1rem',
-    borderRadius: 'var(--radius)',
+    borderRadius: 'var(--g-radius)',
     marginBottom: '1.5rem',
+    fontSize: '0.875rem',
   },
   section: {
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius)',
+    background: 'var(--g-surface)',
+    border: '1px solid var(--g-border)',
+    borderRadius: 'var(--g-radius)',
+    boxShadow: 'var(--g-shadow-1)',
     padding: '1.5rem',
     marginBottom: '1.5rem',
   },
   sectionTitle: {
-    fontSize: '1.1rem',
-    fontWeight: 600,
+    fontSize: '1rem',
+    fontWeight: 500,
     margin: '0 0 0.75rem',
+    color: 'var(--g-text)',
   },
   uploadRow: {
     display: 'flex',
@@ -352,39 +360,41 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
   },
   fileInput: {
-    padding: '0.5rem',
-    color: 'var(--text)',
-    background: 'var(--bg)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius)',
+    padding: '0.5rem 0.75rem',
+    color: 'var(--g-text)',
+    background: 'var(--g-surface)',
+    border: '1px solid var(--g-border)',
+    borderRadius: 'var(--g-radius)',
+    fontSize: '0.875rem',
   },
   courseInput: {
     padding: '0.5rem 0.75rem',
-    background: 'var(--bg)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius)',
-    color: 'var(--text)',
+    background: 'var(--g-surface)',
+    border: '1px solid var(--g-border)',
+    borderRadius: 'var(--g-radius)',
+    color: 'var(--g-text)',
     width: 180,
+    fontSize: '0.875rem',
   },
   btn: {
-    padding: '0.6rem 1.2rem',
-    borderRadius: 'var(--radius)',
+    padding: '0.5rem 1.5rem',
+    borderRadius: 'var(--g-radius)',
     border: 'none',
-    fontWeight: 600,
-    fontSize: '0.9rem',
+    fontWeight: 500,
+    fontSize: '0.875rem',
   },
   btnPrimary: {
-    background: 'var(--accent)',
+    background: 'var(--g-primary)',
     color: '#fff',
   },
   error: {
-    color: 'var(--error)',
+    color: 'var(--g-error)',
     margin: '0.75rem 0 0',
-    fontSize: '0.9rem',
+    fontSize: '0.875rem',
   },
   muted: {
-    color: 'var(--muted)',
-    fontSize: '0.9rem',
+    color: 'var(--g-text-secondary)',
+    fontSize: '0.875rem',
     margin: '0 0 1rem',
   },
   timezoneRow: {
@@ -394,16 +404,16 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: '1rem',
   },
   timezoneLabel: {
-    fontSize: '0.9rem',
-    color: 'var(--text)',
+    fontSize: '0.875rem',
+    color: 'var(--g-text)',
   },
   timezoneSelect: {
     padding: '0.5rem 0.75rem',
-    background: 'var(--bg)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius)',
-    color: 'var(--text)',
-    fontSize: '0.9rem',
+    background: 'var(--g-surface)',
+    border: '1px solid var(--g-border)',
+    borderRadius: 'var(--g-radius)',
+    color: 'var(--g-text)',
+    fontSize: '0.875rem',
     minWidth: 200,
   },
   courseBlock: {
@@ -418,8 +428,8 @@ const styles: Record<string, React.CSSProperties> = {
   removeCourseBtn: {
     background: 'none',
     border: 'none',
-    color: 'var(--muted)',
-    fontSize: '0.85rem',
+    color: 'var(--g-text-secondary)',
+    fontSize: '0.8125rem',
     padding: '0.25rem 0.5rem',
   },
   eventList: {
@@ -433,36 +443,36 @@ const styles: Record<string, React.CSSProperties> = {
     gap: '0.5rem',
     alignItems: 'center',
     padding: '0.5rem 0',
-    borderBottom: '1px solid var(--border)',
+    borderBottom: '1px solid var(--g-border)',
   },
   eventTitleInput: {
     padding: '0.4rem 0.6rem',
-    background: 'var(--bg)',
-    border: '1px solid var(--border)',
-    borderRadius: 6,
-    color: 'var(--text)',
-    fontSize: '0.9rem',
+    background: 'var(--g-surface)',
+    border: '1px solid var(--g-border)',
+    borderRadius: 'var(--g-radius)',
+    color: 'var(--g-text)',
+    fontSize: '0.875rem',
   },
   eventDateInput: {
     padding: '0.4rem 0.6rem',
-    background: 'var(--bg)',
-    border: '1px solid var(--border)',
-    borderRadius: 6,
-    color: 'var(--text)',
-    fontSize: '0.9rem',
+    background: 'var(--g-surface)',
+    border: '1px solid var(--g-border)',
+    borderRadius: 'var(--g-radius)',
+    color: 'var(--g-text)',
+    fontSize: '0.875rem',
   },
   eventTimeInput: {
     padding: '0.4rem 0.6rem',
-    background: 'var(--bg)',
-    border: '1px solid var(--border)',
-    borderRadius: 6,
-    color: 'var(--text)',
-    fontSize: '0.9rem',
+    background: 'var(--g-surface)',
+    border: '1px solid var(--g-border)',
+    borderRadius: 'var(--g-radius)',
+    color: 'var(--g-text)',
+    fontSize: '0.875rem',
   },
   removeBtn: {
     background: 'none',
     border: 'none',
-    color: 'var(--muted)',
+    color: 'var(--g-text-secondary)',
     fontSize: '1.25rem',
     lineHeight: 1,
     padding: 0,
@@ -471,21 +481,22 @@ const styles: Record<string, React.CSSProperties> = {
     marginTop: '1rem',
   },
   success: {
-    color: 'var(--success)',
+    color: 'var(--g-success)',
     margin: 0,
+    fontSize: '0.875rem',
   },
   errorList: {
     margin: '0.5rem 0 0',
     paddingLeft: '1.25rem',
-    color: 'var(--error)',
-    fontSize: '0.85rem',
+    color: 'var(--g-error)',
+    fontSize: '0.8125rem',
   },
   errorItem: {
     marginBottom: '0.25rem',
   },
   footer: {
-    color: 'var(--muted)',
-    fontSize: '0.85rem',
+    color: 'var(--g-text-secondary)',
+    fontSize: '0.8125rem',
     marginTop: '2rem',
   },
 };
